@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4f6">
+  <title>TicketShop - Tableau de bord</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="container app-header-inner">
+    <a class="app-brand" href="dashboard.html" aria-label="TicketShop, tableau de bord">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TicketShop</span>
+    </a>
+    <div class="app-header-actions">
+      <span class="establishment-name" id="navUser">Établissement</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">
+        <span aria-hidden="true">☾</span><span class="theme-toggle-label">Thème</span>
+      </button>
+      <div class="dropdown">
+        <button class="menu-toggle dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Menu</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="history.html">Historique</a></li>
+          <li><a class="dropdown-item" href="account.html">Gestion du compte</a></li>
+        </ul>
+      </div>
+      <button class="logout-button" type="button" id="btnLogout">Déconnexion</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app-container">
+  <div id="appMessage" class="alert d-none" role="status"></div>
+
+  <section class="surface stats-panel" aria-label="Numérotation des tickets">
+    <div class="metric">
+      <span class="metric-label">Dernier numéro émis</span>
+      <strong class="metric-value" id="lastNumberDisplay">0</strong>
+    </div>
+    <div class="metric-divider" aria-hidden="true"></div>
+    <div class="metric">
+      <span class="metric-label">Prochain numéro prévu</span>
+      <strong class="metric-value metric-value-accent" id="nextNumberDisplay">1</strong>
+    </div>
+  </section>
+
+  <section class="surface content-panel">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Personnalisation</span>
+        <h1>Modèle de jeton</h1>
+      </div>
+      <p>Configure les informations qui apparaîtront sur chaque jeton.</p>
+    </div>
+    <form id="configForm">
+      <div class="form-grid config-grid">
+        <div class="field-group field-span-2">
+          <label for="establishment_name">Nom de l’établissement</label>
+          <input type="text" class="form-control" id="establishment_name" maxlength="120" placeholder="Ex. Boutique du Centre">
+        </div>
+        <div class="field-group">
+          <label for="charge_price">Prix de la charge</label>
+          <input type="text" class="form-control" id="charge_price" maxlength="40" placeholder="Ex. 1 000 FC">
+        </div>
+        <div class="field-group">
+          <label for="lost_token_price">Prix de perte du jeton</label>
+          <input type="text" class="form-control" id="lost_token_price" maxlength="40" placeholder="Ex. 500 FC">
+        </div>
+        <div class="field-group color-field-group">
+          <label for="theme_color">Couleur du jeton</label>
+          <input type="color" class="form-control form-control-color" id="theme_color" value="#0d6efd" title="Choisir la couleur du jeton">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary pill-button mt-4">Sauvegarder la configuration</button>
+    </form>
+  </section>
+
+  <section class="surface content-panel">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Préparation</span>
+        <h2>Génération de jetons</h2>
+      </div>
+      <p>Choisis le format et vérifie la capacité avant le téléchargement.</p>
+    </div>
+    <form id="generateForm">
+      <div class="form-grid generation-grid">
+        <div class="field-group">
+          <label for="quantity">Quantité</label>
+          <input type="number" class="form-control" id="quantity" value="10" min="1" step="1" required>
+        </div>
+        <div class="field-group">
+          <label for="token_width_mm">Largeur (mm)</label>
+          <input type="number" class="form-control" id="token_width_mm" value="50" step="0.1" min="1" required>
+        </div>
+        <div class="field-group">
+          <label for="token_height_mm">Hauteur (mm)</label>
+          <input type="number" class="form-control" id="token_height_mm" value="30" step="0.1" min="1" required>
+        </div>
+      </div>
+      <div class="preset-section">
+        <span class="field-label">Formats rapides</span>
+        <div class="preset-group" role="group" aria-label="Formats rapides">
+          <button type="button" class="preset-button" data-preset-width="40" data-preset-height="25">Petit <span>40 × 25</span></button>
+          <button type="button" class="preset-button" data-preset-width="50" data-preset-height="30">Moyen <span>50 × 30</span></button>
+          <button type="button" class="preset-button" data-preset-width="65" data-preset-height="40">Grand <span>65 × 40</span></button>
+        </div>
+      </div>
+      <div id="gridInfo" class="grid-info" aria-live="polite"></div>
+      <div id="capacityWarning" class="alert alert-warning d-none" role="alert"></div>
+      <p class="helper-text">L’aperçu ne réserve aucun numéro. La réservation se fait au téléchargement du PDF ou du PNG.</p>
+    </form>
+  </section>
+
+  <section class="surface preview-panel">
+    <div class="preview-heading">
+      <div>
+        <span class="eyebrow">Aperçu</span>
+        <h2>Feuille A4 <span class="heading-detail">210 × 297 mm</span></h2>
+      </div>
+      <span class="preview-badge" id="sheetInfo">Prêt à générer</span>
+    </div>
+    <div class="a4-wrapper">
+      <div class="a4-page" id="a4Sheet"><div id="tokensGrid"></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="export-bar">
+  <button type="button" class="btn btn-success export-button" id="btnExportPng">Générer &amp; télécharger PNG</button>
+  <button type="button" class="btn btn-danger export-button" id="btnExportPdf">Générer &amp; télécharger PDF</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app-shell.js"></script>
+<script src="js/generator.js"></script>
+</body>
+</html>

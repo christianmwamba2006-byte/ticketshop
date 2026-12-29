@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4f6">
+  <title>TicketShop - Gestion du compte</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="container app-header-inner">
+    <a class="app-brand" href="dashboard.html" aria-label="TicketShop, tableau de bord"><span class="brand-mark" aria-hidden="true">T</span><span>TicketShop</span></a>
+    <div class="app-header-actions">
+      <span class="establishment-name" id="navUser">Établissement</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-toggle-label">Thème</span></button>
+      <div class="dropdown">
+        <button class="menu-toggle dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Menu</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="history.html">Historique</a></li>
+          <li><a class="dropdown-item active" href="account.html" aria-current="page">Gestion du compte</a></li>
+        </ul>
+      </div>
+      <button class="logout-button" type="button" id="btnLogout">Déconnexion</button>
+    </div>
+  </div>
+</header>
+<main class="container app-container secondary-page">
+  <div class="page-intro">
+    <div><span class="eyebrow">Préférences personnelles</span><h1>Gestion du compte</h1></div>
+    <a class="text-button" href="dashboard.html">← Retour au tableau de bord</a>
+  </div>
+  <div id="accountMessage" class="alert d-none" role="status"></div>
+  <section class="surface content-panel account-section">
+    <div class="section-heading compact-heading"><div><h2>Nom d’utilisateur</h2><p>Modifie l’identifiant utilisé pour te connecter.</p></div></div>
+    <form id="usernameForm" class="account-form">
+      <div class="field-group account-field"><label for="accountUsername">Nom d’utilisateur</label><input class="form-control" type="text" id="accountUsername" maxlength="60" autocomplete="username" required></div>
+      <button type="submit" class="btn btn-primary pill-button">Enregistrer le nom</button>
+    </form>
+  </section>
+  <section class="surface content-panel account-section">
+    <div class="section-heading compact-heading"><div><h2>Mot de passe</h2><p>Confirme ton mot de passe actuel avant d’en choisir un nouveau.</p></div></div>
+    <form id="passwordForm" class="account-form password-form">
+      <div class="field-group"><label for="currentPassword">Mot de passe actuel</label><input class="form-control" type="password" id="currentPassword" autocomplete="current-password" required></div>
+      <div class="field-group"><label for="newPassword">Nouveau mot de passe</label><input class="form-control" type="password" id="newPassword" minlength="8" autocomplete="new-password" required><small class="field-hint">8 caractères minimum, 72 octets maximum.</small></div>
+      <div class="field-group"><label for="confirmPassword">Confirmer le nouveau mot de passe</label><input class="form-control" type="password" id="confirmPassword" minlength="8" autocomplete="new-password" required></div>
+      <button type="submit" class="btn btn-primary pill-button">Mettre à jour le mot de passe</button>
+    </form>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app-shell.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4f6">
+  <title>TicketShop - Connexion</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <button class="theme-toggle auth-theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">
+    <span aria-hidden="true">☾</span><span class="theme-toggle-label">Thème</span>
+  </button>
+  <main class="auth-layout">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>TicketShop</span>
+    </div>
+    <section class="surface auth-panel">
+      <div class="auth-intro">
+        <span class="eyebrow">Gestion de jetons</span>
+        <h1>Bienvenue</h1>
+        <p>Connecte-toi pour gérer et générer tes tickets de charge.</p>
+      </div>
+
+      <div id="alertLogin" class="alert d-none" role="alert"></div>
+      <div id="alertRegister" class="alert d-none" role="alert"></div>
+
+      <div id="loginCard">
+        <form id="formLogin" class="auth-form">
+          <div class="field-group">
+            <label for="loginUsername">Nom d’utilisateur</label>
+            <input type="text" class="form-control" id="loginUsername" autocomplete="username" required>
+          </div>
+          <div class="field-group">
+            <label for="loginPassword">Mot de passe</label>
+            <input type="password" class="form-control" id="loginPassword" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary pill-button w-100">Se connecter</button>
+        </form>
+        <p class="auth-switch">Pas encore de compte ? <button type="button" id="btnToRegister" class="text-button">Créer un compte</button></p>
+      </div>
+
+      <div id="registerCard" class="d-none">
+        <form id="formRegister" class="auth-form">
+          <div class="field-group">
+            <label for="regUsername">Nom d’utilisateur</label>
+            <input type="text" class="form-control" id="regUsername" maxlength="60" autocomplete="username" required>
+          </div>
+          <div class="field-group">
+            <label for="regPassword">Mot de passe</label>
+            <input type="password" class="form-control" id="regPassword" autocomplete="new-password" required>
+          </div>
+          <div class="field-group">
+            <label for="regEstablishment">Nom de l’établissement <span class="optional-label">(optionnel)</span></label>
+            <input type="text" class="form-control" id="regEstablishment" maxlength="120" placeholder="Ex. Boutique du Centre">
+          </div>
+          <div class="field-group">
+            <label for="regChargePrice">Prix de la charge <span class="optional-label">(optionnel)</span></label>
+            <input type="text" class="form-control" id="regChargePrice" maxlength="40" placeholder="Ex. 1 000 FC">
+          </div>
+          <div class="field-group">
+            <label for="regLostTokenPrice">Prix de perte <span class="optional-label">(optionnel)</span></label>
+            <input type="text" class="form-control" id="regLostTokenPrice" maxlength="40" placeholder="Ex. 500 FC">
+          </div>
+          <div class="field-group color-field-group">
+            <label for="regThemeColor">Couleur du jeton</label>
+            <input type="color" class="form-control form-control-color" id="regThemeColor" value="#0d6efd">
+          </div>
+          <button type="submit" class="btn btn-primary pill-button w-100">Créer mon compte</button>
+        </form>
+        <p class="auth-switch">Tu as déjà un compte ? <button type="button" id="btnToLogin" class="text-button">Se connecter</button></p>
+      </div>
+    </section>
+    <p class="auth-footnote">Tes paramètres restent associés à ton compte.</p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

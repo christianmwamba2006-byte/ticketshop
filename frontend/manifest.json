@@ -1,0 +1,17 @@
+{
+  "name": "TicketShop PWA",
+  "short_name": "TicketShop",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "description": "Application de gestion et d'impression de jetons (PWA mobile-first)",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
